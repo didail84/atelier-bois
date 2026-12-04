@@ -40,6 +40,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Banc d'essai (un seul cas faux bloque la version)
+        run: npm test
       - name: Protection de l'application (code compacté, intégrité signée)
         if: ${{ env.ATELIER_SIGN_KEY != '' }}
         run: |

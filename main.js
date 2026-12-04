@@ -5,7 +5,7 @@
  * une adresse fixe, pour que la collection enregistrée (localStorage, IndexedDB)
  * soit retrouvée à chaque lancement.
  */
-const {app, BrowserWindow, protocol, net, shell, ipcMain, dialog, session, systemPreferences, Menu} = require('electron');
+const {app, BrowserWindow, protocol, net, shell, ipcMain, dialog, session, systemPreferences, Menu, Notification} = require('electron');
 const path = require('node:path');
 const fs = require('node:fs/promises');
 const {pathToFileURL} = require('node:url');
@@ -337,6 +337,7 @@ app.whenReady().then(() => {
   serveApp();
   setupPermissions();
   setupIpc();
+  require('./socle-main.js').installer({app, ipcMain, shell, dialog, Notification, PKG, fenetre: () => win});
   LIC.gate(() => { createWindow(); setTimeout(checkUpdate, 8000); }, {url: `${SCHEME}://${HOST}/licence.html`, onWarn: (t) => setTimeout(() => { if (win) dialog.showMessageBox(win, {type: 'warning', message: t}); }, 4000)});
   app.on('activate', () => { if (win) win.show(); else if (BrowserWindow.getAllWindows().length === 0 && app.licenceOK) createWindow(); });
 });

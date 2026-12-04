@@ -90,7 +90,7 @@ function etatEssai(fichiers, id, now = Date.now()) {
 
 /* Intégrité : empreintes SHA-256 de tous les fichiers de l'application, signées */
 function walk(dir, base, out) { for (const n of fs.readdirSync(dir)) { const p = path.join(dir, n), r = path.relative(base, p).split(path.sep).join('/'); const st = fs.statSync(p); if (st.isDirectory()) walk(p, base, out); else out.push(r); } return out; }
-function integrityFiles(root) { return walk(path.join(root, 'app'), root, []).filter((f) => f !== 'app/integrity.json').concat(['main.js', 'preload.js', 'reseau.js', 'licence.js']).filter((f) => fs.existsSync(path.join(root, f))).sort(); }
+function integrityFiles(root) { return walk(path.join(root, 'app'), root, []).filter((f) => f !== 'app/integrity.json').concat(['main.js', 'preload.js', 'reseau.js', 'licence.js', 'socle-main.js']).filter((f) => fs.existsSync(path.join(root, f))).sort(); }
 function checkIntegrity(root) {
   const f = path.join(root, 'app', 'integrity.json');
   if (!fs.existsSync(f)) return {ok: true, nonProtege: true};

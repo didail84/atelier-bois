@@ -88,6 +88,16 @@ Bouton **Réglages** (en bas à droite) : colle ta clé Gemini gratuite (à cré
 ### Mises à jour
 Au démarrage, l'appli regarde s'il existe une nouvelle version ici et propose de la télécharger. Tes projets sont conservés.
 
+### Sauvegardes, corbeille et réglages communs (nouveau en 2.28.0)
+Bouton **⚙ Sauvegardes et réglages** dans la barre du bas (ou **Ctrl+,**) :
+- **Sauvegardes** : une copie par jour, une toutes les 30 minutes si quelque chose a changé, et une avant chaque mise à jour, dans `Documents/Didail/Sauvegardes/Atelier Bois`. « Restaurer » remet les données (l'état actuel est sauvegardé avant). Une copie vers un 2ᵉ dossier (clé USB, NAS, Drive) peut être réglée.
+- **Corbeille** : un projet supprimé y reste 30 jours.
+- **Base commune** : tes projets apparaissent comme chantiers dans Roseau Gestion et les autres logiciels (`Documents/Didail/base-commune.json`).
+- **Profils, code de verrouillage, mode démo** (noms, adresses et prix remplacés pour montrer le logiciel), taille du texte, lecture à voix haute.
+- **Plantages** : notés automatiquement, avec un signalement GitHub déjà rempli.
+
+La recherche **Ctrl+K**, l'historique de chaque projet et le thème restent ceux d'Atelier Bois.
+
 ### Reprendre tes projets bois de Berge & Bois
 Dans Berge & Bois : ouvre le projet, puis **Exporter → Projet (.json)**. Dans Atelier Bois : **Exporter → Importer un projet (.json)**.
 
@@ -103,6 +113,8 @@ npm run dist:mac     # installateur Mac (sur un Mac)
 ```
 
 Les installateurs officiels sont fabriqués par GitHub Actions (`.github/workflows/release.yml`) quand une version est publiée (étiquette `v1.0.0`…).
+
+`npm test` lance le banc d'essai (socle commun + branchement) ; un seul cas faux bloque la fabrication des installateurs.
 
 Electron est figé en version 43 : la dernière qui fonctionne encore sur macOS 12.
 

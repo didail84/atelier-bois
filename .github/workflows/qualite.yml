@@ -1,0 +1,19 @@
+name: Contrôle qualité
+on:
+  push:
+  pull_request:
+jobs:
+  banc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Banc d'essai du socle et de son branchement
+        run: node tests/banc-socle.js && node tests/banc-atelier.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: controle-qualite
+          path: controle-*.json
