@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier Bois — licence</title>
+<style>
+:root{--bg:#F3EFE8;--surface:#fffdf9;--ink:#2b241c;--ink2:#6b5f52;--line:#d9cfc2;--accent:#2f6a4a;--bad:#a63d2f}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1a17;--surface:#26221e;--ink:#efe8de;--ink2:#b5a998;--line:#40382f;--accent:#7cc39a;--bad:#e08a7c;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:28px 24px}
+main{max-width:540px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+h1{font-size:21px;margin:0}p{margin:0}.muted{color:var(--ink2);font-size:13.5px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.code{font:600 22px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;user-select:all}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+textarea{width:100%;min-height:110px;font:12.5px ui-monospace,Menlo,Consolas,monospace;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+#msg{min-height:1.4em;font-size:14px}#msg.bad{color:var(--bad)}#msg.ok{color:var(--accent)}
+.raison{color:var(--bad);font-weight:600}
+</style></head>
+<body><main>
+<h1>Activer Atelier Bois sur cet ordinateur</h1>
+<p class="raison" id="raison"></p>
+<div class="card"><p>Code de cet ordinateur, à envoyer à l’éditeur du logiciel :</p><div class="code" id="code">…</div>
+<div class="row"><button type="button" id="copier">Copier le code</button></div></div>
+<div class="card"><label for="lic">Colle ici la licence reçue (elle commence par ABL1.) :</label><textarea id="lic" spellcheck="false" autocomplete="off"></textarea>
+<div class="row"><button type="button" class="primary" id="ok">Activer</button></div><p id="msg" aria-live="polite"></p></div>
+<p class="muted" id="essai" hidden></p>
+<p class="muted">La licence est liée à cet ordinateur. Elle peut avoir une date de fin et être bloquée à distance par l’éditeur. Le logiciel vérifie la licence à chaque lancement (une connexion Internet tous les 15 jours suffit).</p>
+</main>
+<script>
+const L=window.licence, $=id=>document.getElementById(id);
+$('raison').textContent=decodeURIComponent(location.hash.slice(1)||'');
+if(L){ L.info().then(i=>{ $('code').textContent=i.machine; if(i.raison) $('raison').textContent=i.raison; if(i.essai){ $('essai').hidden=false; $('essai').textContent=`Essai gratuit en cours : il reste ${i.essai.restants} jour${i.essai.restants>1?'s':''}. Tu peux fermer cette fenêtre et continuer à utiliser le logiciel.`; } });
+  $('copier').onclick=()=>L.copier().then(()=>{ $('msg').className='ok'; $('msg').textContent='Code copié.'; });
+  $('ok').onclick=async()=>{ $('msg').className=''; $('msg').textContent='Vérification…'; const r=await L.set($('lic').value); if(r.ok){ $('msg').className='ok'; $('msg').textContent='Licence activée'+(r.nom?' pour '+r.nom:'')+'. Ouverture du logiciel…'; } else { $('msg').className='bad'; $('msg').textContent=r.raison; } };
+}
+</script></body></html>

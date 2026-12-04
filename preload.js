@@ -1,0 +1,36 @@
+'use strict';
+/* Pont entre la page et l'ordinateur : seulement les quelques fonctions dont l'appli a besoin. */
+const {contextBridge, ipcRenderer} = require('electron');
+
+const arg = process.argv.find((a) => a.startsWith('--desk-api='));
+const name = arg ? arg.slice('--desk-api='.length) : '';
+
+if (name === 'licence') {
+  contextBridge.exposeInMainWorld('licence', {
+    info: () => ipcRenderer.invoke('lic:info'),
+    set: (t) => ipcRenderer.invoke('lic:set', String(t || '')),
+    copier: () => ipcRenderer.invoke('lic:copier')
+  });
+} else if (/^[A-Za-z_$][\w$]*$/.test(name)) {
+  contextBridge.exposeInMainWorld(name, {
+    fetchJson: (url) => ipcRenderer.invoke('desk:fetchJson', url),
+    gemini: (url, body) => ipcRenderer.invoke('desk:gemini', url, body),
+    net: (url) => ipcRenderer.invoke('desk:net', url),
+    netDevices: () => ipcRenderer.invoke('desk:netDevices'),
+    licInfo: () => ipcRenderer.invoke('lic:info'),
+    licOuvrir: () => ipcRenderer.invoke('lic:ouvrir'),
+    ippInfo: (dev) => ipcRenderer.invoke('desk:ippInfo', dev),
+    ippPrint: (dev, bytes, opts) => ipcRenderer.invoke('desk:ippPrint', dev, bytes, opts),
+    osPrint: (o) => ipcRenderer.invoke('desk:osPrint', o),
+    scanCaps: (dev) => ipcRenderer.invoke('desk:scanCaps', dev),
+    scan: (dev, opts) => ipcRenderer.invoke('desk:scan', dev, opts),
+    mail: (op, ...args) => ipcRenderer.invoke('desk:mail', op, args),
+    mailClic: (cb) => { ipcRenderer.removeAllListeners('desk:mailClic'); ipcRenderer.on('desk:mailClic', (e, d) => cb(d)); },
+    blender: {chemin: () => ipcRenderer.invoke('desk:blenderPath'), rendre: (glb, opts) => ipcRenderer.invoke('desk:blenderRender', glb, opts), arreter: () => ipcRenderer.invoke('desk:blenderStop'), progression: (cb) => { ipcRenderer.removeAllListeners('desk:blenderProgress'); ipcRenderer.on('desk:blenderProgress', (e, d) => cb(d)); }},
+    readFile: (p) => ipcRenderer.invoke('desk:readFile', p),
+    writeFile: (p, data) => ipcRenderer.invoke('desk:writeFile', p, data),
+    chooseFolder: () => ipcRenderer.invoke('desk:chooseFolder'),
+    pageShow: (url) => ipcRenderer.invoke('desk:pageShow', url),
+    pageEval: (url, code) => ipcRenderer.invoke('desk:pageEval', url, code)
+  });
+}
