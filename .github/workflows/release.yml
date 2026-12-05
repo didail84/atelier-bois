@@ -8,6 +8,8 @@
 name: Installateurs
 
 on:
+  push:
+    tags: ['v*', 'V*']  # tags-publication
   release:
     types: [published]
   workflow_dispatch:
@@ -19,6 +21,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: publication-${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -60,27 +66,33 @@ jobs:
 
   release:
     needs: build
-    if: github.event_name == 'release' || inputs.tag != ''
+    if: github.event_name == 'release' || startsWith(github.ref, 'refs/tags/') || inputs.tag != ''
     runs-on: ubuntu-latest
     env:
       RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          path: depot
       - uses: actions/download-artifact@v4
         with:
           path: out
           merge-multiple: true
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.event.release.tag_name || inputs.tag }}
+          name: Atelier Bois ${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
+          body_path: depot/NOTES-VERSION.md
+          tag_name: ${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
           files: out/*
-          generate_release_notes: true
       - name: Diffusion publique des installateurs
         if: ${{ env.RELEASE_TOKEN != '' }}
         uses: softprops/action-gh-release@v2
         with:
           repository: didail84/atelier-bois-diffusion
           token: ${{ secrets.RELEASE_TOKEN }}
-          tag_name: ${{ github.event.release.tag_name || inputs.tag }}
+          name: Atelier Bois ${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
+          body_path: depot/NOTES-VERSION.md
+          tag_name: ${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
           name: Atelier Bois ${{ github.event.release.tag_name || inputs.tag }}
           body: ${{ github.event.release.body }}
           files: out/*
