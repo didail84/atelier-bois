@@ -93,6 +93,4 @@ jobs:
           name: Atelier Bois ${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
           body_path: depot/NOTES-VERSION.md
           tag_name: ${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
-          name: Atelier Bois ${{ github.event.release.tag_name || inputs.tag }}
-          body: ${{ github.event.release.body }}
           files: out/*
