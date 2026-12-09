@@ -56,7 +56,7 @@ jobs:
       - run: npm run ${{ matrix.cmd }}
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: installateurs-${{ matrix.os }}
           path: |
