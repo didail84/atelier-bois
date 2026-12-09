@@ -2,5 +2,7 @@
   "logiciel": "Atelier Bois",
   "bancs": [
     "node tests/banc-atelier.js"
-  ]
+  ],
+  "delaiSaisie": 6000,
+  "_note": "delaiSaisie 6 s : un recalcul complet d'Atelier Bois prend jusqu'à 3,3 s sur les machines Mac de GitHub — à alléger (calcul en arrière-plan) puis revenir à 3 s."
 }
