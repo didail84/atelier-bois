@@ -78,7 +78,7 @@ jobs:
         with:
           path: out
           merge-multiple: true
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           name: Atelier Bois ${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
           body_path: depot/NOTES-VERSION.md
@@ -86,7 +86,7 @@ jobs:
           files: out/*
       - name: Diffusion publique des installateurs
         if: ${{ env.RELEASE_TOKEN != '' }}
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           repository: didail84/atelier-bois-diffusion
           token: ${{ secrets.RELEASE_TOKEN }}
