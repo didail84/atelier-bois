@@ -1,7 +1,7 @@
 {
   "name": "atelier-bois",
   "productName": "Atelier Bois",
-  "version": "2.29.0",
+  "version": "2.29.1",
   "description": "Calcul des ouvrages en bois (terrasse, ponton, passerelle, cheminement, pergola, abri, escalier, mezzanine intérieure ou extérieure, cabane…) : pièces, fixations, fondations, plans, débit, devis et assistant IA Gemini.",
   "author": {
     "name": "Didier Beltran"
@@ -20,7 +20,12 @@
     "dist": "electron-builder --publish never",
     "dist:win": "electron-builder --win --publish never",
     "dist:mac": "electron-builder --mac --publish never",
-    "dist:linux": "electron-builder --linux --publish never"
+    "dist:linux": "electron-builder --linux --publish never",
+    "test:serie": "node tests/serie.js",
+    "test:complet": "node tests/serie.js --complet",
+    "test:commun": "node tests/serie-commune.js",
+    "test:securite": "node tests/securite.js",
+    "test:du-test": "node tests/test-du-test.js"
   },
   "devDependencies": {
     "electron": "43.7.11",

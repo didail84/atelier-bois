@@ -1,3 +1,10 @@
+## Atelier Bois 2.29.1
+
+### Fiabilité — série de tests commune (09/12/2026)
+- Fiabilité : une dimension impossible (infinie ou démesurée, y compris dans les cotes imposées) arrête le calcul avec un message clair au lieu de figer la fenêtre.
+- Chantier et devis : recalcul regroupé après une série de saisies (jusqu’à 2 s d’attente par champ auparavant), quantités et prix négatifs ou illisibles ignorés.
+- Nouvelle série de tests commune à tous les logiciels (visite automatique, saisies pièges, sauvegardes, exports, hors ligne, grosse charge, sécurité, test du test), lancée sur Windows, Mac et Linux à chaque envoi.
+
 ## Atelier Bois 2.29.0
 
 ### Socle 3.0 « Le Carrefour » — tous les logiciels reliés

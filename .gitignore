@@ -4,3 +4,9 @@ dist/
 Thumbs.db
 *.log
 controle-*.json
+
+# Clés et réglages locaux : jamais publiés
+.env
+.env.*
+controle-serie-complete.json
+tests/controle-test-du-test.json

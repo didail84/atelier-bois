@@ -1,0 +1,6 @@
+{
+  "logiciel": "Atelier Bois",
+  "bancs": [
+    "node tests/banc-atelier.js"
+  ]
+}
