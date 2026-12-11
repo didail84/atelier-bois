@@ -120,4 +120,4 @@ Electron est figé en version 43 : la dernière qui fonctionne encore sur macOS 
 
 ## Licence
 
-Code sous licence MIT — voir [LICENSE](LICENSE). Bibliothèques et services tiers : voir [NOTICE.md](NOTICE.md).
+© DIDIER BELTRAN — Toute reproduction et modification du logiciel est interdite. Tous droits réservés — voir [LICENSE](LICENSE). Bibliothèques et services tiers : voir [NOTICE.md](NOTICE.md).

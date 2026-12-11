@@ -1,6 +1,6 @@
 # Mentions et licences
 
-Le **code** de Atelier Bois est publié sous licence MIT (voir `LICENSE`).
+Le **code** d'Atelier Bois est la propriété de Didier Beltran, tous droits réservés (voir `LICENSE`). Les composants ci-dessous gardent leur propre licence.
 
 ## Bibliothèques incluses — `app/lib/`
 
