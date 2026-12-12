@@ -15,7 +15,7 @@
   'use strict';
   var S = window.Socle;
   if (!S) return;
-  var V = window.AB_VERSION || '2.29.1';
+  var V = window.AB_VERSION || '2.30.0';
 
   function ouvrirOnglet(t) { var b = document.querySelector('.tab[data-tab="' + t + '"]'); if (b) b.click(); }
   function projets() { try { return lsGet(LS_PROJ) || {}; } catch (e) { return {}; } }
@@ -107,7 +107,11 @@
 
   /* ---------- Socle 3.0 : Le Carrefour — nouveautés, prochainement, liens avec les autres logiciels ---------- */
   var SC = window.Socle;
-  SC.conf.nouveautes = [{version: '2.29.1', date: '2026-12-09', lignes: [
+  SC.conf.nouveautes = [{version: '2.30.0', date: '2026-12-12', lignes: [
+    "Envoyer (📤 en bas de la fenêtre, Ctrl+Maj+E) : par WhatsApp ou par mail, avec le PDF de l’écran affiché ; carnet de contacts commun à tous les logiciels.",
+    "Imprimer (🖨, Ctrl+P) : avec l’en-tête de la société, la date, les numéros de page et la mention © DIDIER BELTRAN en pied de page.",
+    "Documents et photos (📎, Ctrl+Maj+J) : pièces jointes rangées par dossier ; Numériser avec le scanner de l’ordinateur, la caméra ou une photo — recadrée, contrastée, plusieurs pages réunies en un seul PDF."
+  ]}, {version: '2.29.1', date: '2026-12-09', lignes: [
     'Mention de propriété en bas de la fenêtre : © DIDIER BELTRAN — Toute reproduction et modification du logiciel est interdite.',
     'Fiabilité : une dimension impossible (infinie ou démesurée, y compris dans les cotes imposées) arrête le calcul avec un message clair au lieu de figer la fenêtre.',
     'Chantier et devis : recalcul regroupé après une série de saisies (jusqu’à 2 s d’attente par champ auparavant), quantités et prix négatifs ou illisibles ignorés.'
